@@ -1,0 +1,13 @@
+{
+  "name": "imposter-game",
+  "version": "1.0.0",
+  "description": "Offline Imposter word-party game for Android",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}
