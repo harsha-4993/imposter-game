@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <title>Imposter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- SCREEN 1: HOME -->
+    <section id="screen-home" class="screen active" aria-label="Home">
+      <div class="home-hero">
+        <span class="eyebrow">OFFLINE WORD PARTY</span>
+        <h1 class="brand-title">IMPOSTER</h1>
+        <p class="subtitle">Pass one phone. Spot the fake.</p>
+      </div>
+
+      <div class="summary-grid" id="home-summary">
+        <div class="stat-card">
+          <span class="stat-label">Players</span>
+          <strong class="stat-value" id="stat-players">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Categories</span>
+          <strong class="stat-value" id="stat-categories">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Imposters</span>
+          <strong class="stat-value" id="stat-imposters">1</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Hint</span>
+          <strong class="stat-value" id="stat-hint">On</strong>
+        </div>
+      </div>
+
+      <div id="home-warning" class="inline-alert hidden" role="alert"></div>
+
+      <div class="action-stack">
+        <button id="btn-start-round" class="btn btn-primary btn-lg" type="button">
+          Start Round
+        </button>
+
+        <div class="nav-list">
+          <button class="nav-tile" data-nav="players" type="button">
+            <div>
+              <span class="nav-title">Players</span>
+              <span class="nav-meta" id="nav-players-meta">Add at least 3 players</span>
+            </div>
+            <span class="chevron" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="nav-tile" data-nav="categories" type="button">
+            <div>
+              <span class="nav-title">Categories</span>
+              <span class="nav-meta" id="nav-categories-meta">0 words in pool</span>
+            </div>
+            <span class="chevron" aria-hidden="true">&#8250;</span>
+          </button>
+
+          <button class="nav-tile" data-nav="settings" type="button">
+            <div>
+              <span class="nav-title">Settings</span>
+              <span class="nav-meta" id="nav-settings-meta">Imposters &amp; hint options</span>
+            </div>
+            <span class="chevron" aria-hidden="true">&#8250;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PLAYERS -->
+    <section id="screen-players" class="screen" aria-label="Players">
+      <header class="top-bar">
+        <button class="btn-icon" data-nav="home" type="button" aria-label="Back to Home">&#8592;</button>
+        <h2>Players</h2>
+        <span class="pill" id="players-count-pill">0</span>
+      </header>
+
+      <div class="screen-body">
+        <form id="form-add-player" class="input-row" autocomplete="off">
+          <input
+            id="input-player-name"
+            class="input"
+            type="text"
+            maxlength="28"
+            placeholder="Enter player name"
+            aria-label="Player name"
+          />
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+
+        <div id="players-error" class="inline-alert hidden" role="alert"></div>
+        <p class="helper-text">Minimum 3 players required. Names are saved automatically.</p>
+
+        <ul id="players-list" class="item-list"></ul>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: CATEGORIES -->
+    <section id="screen-categories" class="screen" aria-label="Categories">
+      <header class="top-bar">
+        <button class="btn-icon" data-nav="home" type="button" aria-label="Back to Home">&#8592;</button>
+        <h2>Categories</h2>
+        <span class="pill" id="categories-selected-pill">0</span>
+      </header>
+
+      <div class="screen-body">
+        <div class="toolbar-row">
+          <button id="btn-select-all-cats" class="btn btn-secondary btn-sm" type="button">Select All</button>
+          <button id="btn-clear-all-cats" class="btn btn-secondary btn-sm" type="button">Clear</button>
+        </div>
+
+        <form id="form-add-category" class="input-row" autocomplete="off">
+          <input
+            id="input-category-name"
+            class="input"
+            type="text"
+            maxlength="32"
+            placeholder="New custom category"
+            aria-label="New custom category name"
+          />
+          <button class="btn btn-primary" type="submit">Create</button>
+        </form>
+
+        <div id="categories-error" class="inline-alert hidden" role="alert"></div>
+
+        <!-- Inline Custom Category Editor -->
+        <div id="custom-cat-editor" class="editor-panel hidden">
+          <div class="editor-header">
+            <h3 id="editor-cat-title">Edit Category</h3>
+            <button id="btn-close-editor" class="btn btn-ghost btn-sm" type="button">Done</button>
+          </div>
+
+          <form id="form-rename-category" class="input-row" autocomplete="off">
+            <input
+              id="input-rename-category"
+              class="input"
+              type="text"
+              maxlength="32"
+              placeholder="Category name"
+              aria-label="Rename category"
+            />
+            <button class="btn btn-secondary" type="submit">Rename</button>
+          </form>
+
+          <form id="form-add-word" class="stack-sm" autocomplete="off">
+            <input
+              id="input-custom-word"
+              class="input"
+              type="text"
+              maxlength="40"
+              placeholder="Secret word (required)"
+              aria-label="Secret word"
+            />
+            <div class="input-row">
+              <input
+                id="input-custom-hint"
+                class="input"
+                type="text"
+                maxlength="28"
+                placeholder="One-word hint (optional)"
+                aria-label="Optional one-word hint"
+              />
+              <button class="btn btn-primary" type="submit">Add Word</button>
+            </div>
+            <p class="helper-text">Leave hint blank to use the category name as the hint.</p>
+          </form>
+
+          <div id="editor-error" class="inline-alert hidden" role="alert"></div>
+          <ul id="editor-words-list" class="item-list compact-list"></ul>
+
+          <div class="editor-footer">
+            <button id="btn-delete-category" class="btn btn-secondary btn-sm" type="button">Delete Category</button>
+          </div>
+        </div>
+
+        <div id="custom-categories-section" class="section-block hidden">
+          <span class="section-label">CUSTOM CATEGORIES</span>
+          <ul id="custom-categories-list" class="item-list"></ul>
+        </div>
+
+        <div class="section-block">
+          <span class="section-label">BUILT-IN CATEGORIES</span>
+          <ul id="builtin-categories-list" class="item-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: SETTINGS -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <header class="top-bar">
+        <button class="btn-icon" data-nav="home" type="button" aria-label="Back to Home">&#8592;</button>
+        <h2>Settings</h2>
+        <span class="spacer-40"></span>
+      </header>
+
+      <div class="screen-body">
+        <div class="setting-card">
+          <label class="checkbox-row" for="checkbox-give-hint">
+            <div class="setting-copy">
+              <span class="setting-title">Give hint to imposter</span>
+              <span class="setting-desc">Shows a single loosely related word to the imposter.</span>
+            </div>
+            <input id="checkbox-give-hint" class="checkbox-input" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="setting-card">
+          <div class="stepper-row">
+            <div class="setting-copy">
+              <span class="setting-title">Number of imposters</span>
+              <span class="setting-desc" id="imposter-limit-desc">Must be less than half of players.</span>
+            </div>
+            <div class="stepper">
+              <button id="btn-imposter-dec" class="btn-step" type="button" aria-label="Decrease imposters">&#8722;</button>
+              <span id="setting-imposter-count" class="stepper-value">1</span>
+              <button id="btn-imposter-inc" class="btn-step" type="button" aria-label="Increase imposters">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-card">
+          <div class="setting-copy">
+            <span class="setting-title">Default discussion timer</span>
+            <span class="setting-desc">Optional countdown shown during discussion.</span>
+          </div>
+          <div class="chip-row" id="settings-timer-chips">
+            <button class="chip" data-minutes="0" type="button">Off</button>
+            <button class="chip" data-minutes="1" type="button">1m</button>
+            <button class="chip" data-minutes="2" type="button">2m</button>
+            <button class="chip" data-minutes="3" type="button">3m</button>
+            <button class="chip" data-minutes="5" type="button">5m</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: CARD REVEAL -->
+    <section id="screen-reveal" class="screen" aria-label="Card Reveal">
+      <header class="top-bar">
+        <button id="btn-abort-round" class="btn btn-ghost btn-sm" type="button">Quit</button>
+        <span class="pill" id="reveal-progress">1 / 3</span>
+        <span class="spacer-40"></span>
+      </header>
+
+      <div class="reveal-stage">
+        <div class="card-scene">
+          <div id="role-card" class="role-card" role="button" tabindex="0" aria-label="Tap card to reveal role">
+            <div class="card-face card-front">
+              <span class="card-eyebrow">PASS PHONE TO</span>
+              <h2 id="card-player-name" class="card-player">Player</h2>
+              <div class="card-divider"></div>
+              <span class="card-tap-cue">Tap card to reveal</span>
+            </div>
+
+            <div class="card-face card-back">
+              <span id="card-role-eyebrow" class="card-eyebrow">SECRET WORD</span>
+              <div id="card-secret-main" class="card-secret">Word</div>
+              <div id="card-secret-sub" class="card-sub"></div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-hide-next" class="btn btn-primary btn-lg" type="button" disabled>
+          Hide &amp; Next
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: DISCUSSION -->
+    <section id="screen-discussion" class="screen" aria-label="Discussion">
+      <header class="top-bar">
+        <button id="btn-disc-home" class="btn btn-ghost btn-sm" type="button">Home</button>
+        <h2>Discussion</h2>
+        <span class="spacer-40"></span>
+      </header>
+
+      <div class="center-stage">
+        <span class="eyebrow">ALL CARDS VIEWED</span>
+        <h2 class="stage-heading">Start Discussion</h2>
+        <p class="subtitle">Take turns giving a clue about the word. Vote on who the imposter is.</p>
+
+        <div class="timer-card">
+          <div class="chip-row" id="disc-timer-chips">
+            <button class="chip" data-minutes="0" type="button">Off</button>
+            <button class="chip" data-minutes="1" type="button">1m</button>
+            <button class="chip" data-minutes="2" type="button">2m</button>
+            <button class="chip" data-minutes="3" type="button">3m</button>
+            <button class="chip" data-minutes="5" type="button">5m</button>
+          </div>
+
+          <div id="timer-display" class="timer-display">02:00</div>
+          <div id="timer-status" class="timer-status">Optional timer</div>
+
+          <div class="toolbar-row center-row">
+            <button id="btn-timer-toggle" class="btn btn-secondary btn-sm" type="button">Start Timer</button>
+            <button id="btn-timer-reset" class="btn btn-ghost btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <button id="btn-reveal-imposter" class="btn btn-primary btn-lg" type="button">
+          Reveal Imposter
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: RESULT -->
+    <section id="screen-result" class="screen" aria-label="Result">
+      <header class="top-bar">
+        <span class="spacer-40"></span>
+        <h2>Round Result</h2>
+        <span class="spacer-40"></span>
+      </header>
+
+      <div class="center-stage">
+        <div class="result-card">
+          <span class="eyebrow" id="result-imposter-label">IMPOSTER</span>
+          <div id="result-imposters" class="result-names"></div>
+        </div>
+
+        <div class="result-card">
+          <span class="eyebrow">SECRET WORD</span>
+          <div id="result-word" class="result-word"></div>
+          <div id="result-meta" class="result-meta"></div>
+        </div>
+
+        <div class="action-stack full-width">
+          <button id="btn-play-again" class="btn btn-primary btn-lg" type="button">
+            Play Again
+          </button>
+          <button id="btn-result-home" class="btn btn-secondary btn-lg" type="button">
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
